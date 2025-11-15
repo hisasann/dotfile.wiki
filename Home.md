@@ -1,429 +1,429 @@
-# ぼくのVim環境よ。
+# My Vim Environment
 
 ---
 
-# VimコマンドやTipsをまとめてみたよ！
+# Vim Commands and Tips Collection!
 
-## Vimコマンド
+## Vim Commands
 
-## コマンドモード
+## Command Mode
 
 ---
 
-### 行末へ移動
+### Move to end of line
 
     $
 
-### 行頭へ移動
+### Move to beginning of line
 
     0
 
-### 1ページ次へ
+### Next page
 
     C_f
 
-### 半ページ次へ
+### Half page down
 
     C_d
 
-### 半ページ前へ
+### Half page up
 
     C_u
 
-### 1ページ前へ
+### Previous page
 
     C_b
 
-### 画面内の一番下へ
+### To bottom of screen
 
     S_l
 
-### 画面内の中央へ
+### To middle of screen
 
     S_m
 
-### 画面内の一番上へ
+### To top of screen
 
     S_h
 
-### 次のタブへ
+### Next tab
 
     gt
 
-### 前のタブへ
+### Previous tab
 
     gT
 
-### 最初の行へ
+### To first line
 
     gg
 
-### 最後の行へ
+### To last line
 
     G
 
-### 今のワードの最後へ
+### To end of current word
 
     e
 
-### 次のワードへ
+### To next word
 
     w
 
-### 前のワードへ
+### To previous word
 
     b
 
 ---
 
-### 行をコピー
+### Copy line
 
     yy
 
-### 行を複製
+### Duplicate line
 
     Yp
 
-### 貼りつけ
+### Paste
 
     P
 
-### 現在行に貼りつけ
+### Paste on current line
 
     P
 
-### 次の行に貼り付け
+### Paste on next line
 
     p
 
 ---
 
-### アンドゥ
+### Undo
 
     u
 
-### リドゥ
+### Redo
 
     C_r
 
 ---
 
-### 1行下を開けて挿入モード
+### Open line below and enter insert mode
 
     o
 
-### 1行上を開けて挿入モード
+### Open line above and enter insert mode
 
     O
 
-### 現在の行を中心にする
+### Center current line on screen
 
     zz
 
-### 一行削除して挿入モード
+### Delete line and enter insert mode
 
     S
 
 ---
 
-### 2行削除
+### Delete 2 lines
 
     dj
 
-### 単語の削除
+### Delete word
 
     dw
 
-### 行末まで削除
+### Delete to end of line
 
     d$
 
-### 3つの単語を削除する
+### Delete 3 words
 
     3dw
 
-### ↑と同じ
+### Same as above
 
     d3w
 
 ---
 
-### 下の文字を置き換える
+### Replace character below cursor
 
     r
 
-### 1文字以上の文字を置き換える
+### Replace one or more characters
 
     R
 
 ---
 
-### 次のジャンプ位置へ
+### Jump to next jump position
 
     C_i
 
-### 前のジャンプ位置へ
+### Jump to previous jump position
 
     C_o
 
-検索後に、さっきの場所に戻りたい場合に重宝する
+Useful when you want to return to your previous location after searching
 
 ---
 
-### 現在の場所から単語を削除し入力モードにする
+### Delete word from cursor position and enter insert mode
 
     cw
 
-### カーソルから後ろ全部削除
+### Delete everything after cursor
 
     D
 
-### カーソルから後ろ全部削除してから挿入モード
+### Delete everything after cursor and enter insert mode
 
     C
 
-### 対応するカッコの最後に移動
+### Jump to matching bracket
 
     %
 
-### 文字の上で入力するとそのワードでの検索状態になる
+### Search for word under cursor
 
     *
 
-### hogeで検索する
+### Search for "hoge"
 
     /hoge
 
-### 検索履歴を表示する
+### Show search history
 
     q/
 
-### 次の検索ワードへ
+### Next search result
 
     n
 
-### 前の検索ワードへ
+### Previous search result
 
     N
 
-### カレント行の6というワードのところにジャンプ
+### Jump to character '6' on current line
 
     f6
 
 ---
 
-### 折りたたみを開く
+### Open fold
 
     zo
 
-### 折りたたみを閉じる
+### Close fold
 
     zc
 
 ---
 
-### ビジュアルモード
+### Visual mode
 
     v
 
-### 行を選択した状態でビジュアルモード
+### Visual line mode
 
     V
 
-### 矩形選択
+### Visual block mode
 
     C_v
 
 ---
 
-### ダブルコートの中で実行すると、中身の文字をヤンクする
+### Yank inside double quotes (when executed inside quotes)
 
     yi"
 
-### ダブルコートの中で実行すると、中身の文字を削除
+### Delete inside double quotes (when executed inside quotes)
 
     di"
 
-### カッコの中で実行すると、中身の文字を削除
+### Delete inside parentheses (when executed inside parentheses)
 
     di(
 
-### ダブルコートも含めて削除
+### Delete including double quotes
 
     da"
 
-### カーソル位置から"までを削除
+### Delete from cursor position to "
 
     dt"
 
-### aというレジスタにカレントから最後までを保存
+### Save from cursor to end of line in register 'a'
 
     "av$yy
 
-### カウントアップ
+### Increment number
 
     C_a
 
 ---
 
-### !を入れることでコマンドを実行できる
+### Execute command with !
 
     :!ls
 
-### カレントディレクトリをhogeにする
+### Set current directory to hoge
 
     :cd ~/hoge/
 
-### fooをbarに置換する（1行）
+### Replace foo with bar (current line)
 
     :s/foo/bar
 
-### fooをbarに置換する（すべての行）
+### Replace foo with bar (all lines)
 
     :%s/foo/bar
 
 ---
 
-### 画面分割、またはC+w,s
+### Split window horizontally, or C+w,s
 
     :sp
 
-### 画面分割、またはC+w,v
+### Split window vertically, or C+w,v
 
     :vsp
 
-### 画面間の移動
+### Move between windows
 
     C_w_w
 
-### 下のウィンドウへ
+### Move to window below
 
     C_w_j
 
-### 上のウィンドウへ
+### Move to window above
 
     C_w_h
 
 ---
 
-### 開いているファイルをカレントディレクトリにする
+### Set current directory to open file's directory
 
     :CdCurrent
 
-### hogeという単ををhoge.jsからgrep
+### Grep word "hoge" from hoge.js
 
     :vimgrep /hoge/ ./hoge.js
 
-### grep結果を表示
+### Show grep results
 
     :copen
 
-### jqueryという文字の大文字小文字を区別せず、grepし「| cw」はマッチしたファイルがあった場合にQuickFixを開きます
+### Case-insensitive grep for "jquery", "| cw" opens QuickFix if matches found
 
     :vim[grep] /jquery/j ~/Dropbox/*.js | cw
 
-### コード整形
+### Format code
 
     =
 
-### 前回のコマンドをもう一度
+### Repeat last command
 
-    .（ピリオド）
+    . (period)
 
-### 新しいタブを開く
+### Open new tab
 
     :tabnew
 
 ---
 
-### マーク - maだとaにマークを割り当てる
+### Set mark - ma sets mark 'a'
 
     ma
 
-### 有効なマーク一覧
+### Show valid marks
 
     :marks
 
-### マークにジャンプ（バックコートはShift_@）
+### Jump to mark (backtick is Shift_@)
 
     `a
 
-### 10行目に移動
+### Go to line 10
 
     :10
 
-### 全体の行の50%の場所に移動
+### Go to 50% of document
 
     50%
 
 ---
 
-## インサートモード
+## Insert Mode
 
-### 上の文字と同じ文字を入力する
+### Insert same character as line above
 
     C_y
 
-### 下の文字と同じ文字を入力する
+### Insert same character as line below
 
     C_e
 
 
-### カーソル下のローマ字の大文字/小文字を相互に変換
+### Toggle case of character under cursor
 
     ~
 
-### 現在のカーソルのある単語をすべてを大文字にする
+### Convert entire word to uppercase
 
     gUiw
 
-### 行すべてを大文字にする
+### Convert entire line to uppercase
 
     gUU
 
-### チュートリアルモードになる、これをやるだけで全然違う
+### Enter tutorial mode - doing this makes a huge difference
 
     :Tutorial
 
-## VimのTips
+## Vim Tips
 
-### 複数行の先頭に文字を追加したい
+### Add text to beginning of multiple lines
 
-    C_vからIを押すと挿入モードになり、そこで入力したものはEsc後に全行に反映される
+    Press C_v then I to enter insert mode, text entered will be applied to all lines after Esc
 
-### 複数行の末尾に文字を追加したい
+### Add text to end of multiple lines
 
-    C_vからAを押すと挿入モードになり、$を入力して末尾へ、そこで入力したものはEsc後に全行に反映される
+    Press C_v then A to enter insert mode, press $ to go to end, text entered will be applied to all lines after Esc
 
-### ヤンク後に他の行を削除した場合に、ヤンクの内容で貼り付けする
+### Paste yanked content after deleting other lines
 
-    ヤンク→削除→"0P
+    Yank → Delete → "0P
 
-### ヤンクを特定のレジスタに登録する
+### Save yank to specific register
 
     "ay
 
-### 特定の文字を含む行を削除したい
+### Delete lines containing specific text
 
     :%g/hisasann/d
 
-### 特定の文字を含む行だけを残して他の行を削除したい
+### Keep only lines containing specific text and delete others
 
     :%v/hisasann/d
 
-### 特定の文字を含む行たちをヤンクしたい
+### Yank lines containing specific text
 
     :let @a=''
     :%g//y A
 
-### 一行をヤンクする（改行コードを含めて）
+### Yank one line (including newline)
 
     v$y
 
-### 一行をヤンクする（改行コードを含めない）
+### Yank one line (excluding newline)
 
     vg_y
 
-### インサートモードで一文字削除
+### Delete one character in insert mode
 
     C_h
